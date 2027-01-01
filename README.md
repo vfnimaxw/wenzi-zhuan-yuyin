@@ -45,7 +45,7 @@ py -3.12 -m venv .venv
 2. 填写自己的 APP ID、Access Token、音色 ID，选择输出通道（默认跟随系统）。
 3. 点「保存设置」或按 `Enter`。保存后下一次合成立即生效。
 
-仓库不含真实凭据，也不包含 `.venv`、日志或缓存。`config.json`、`preferences.json` 和 `logs/` 都是本机运行文件，已在 `.gitignore` 中；首次在设置里填写并保存后会自动生成。备份目录中另放了一份全空配置模板和默认偏好，方便检查。
+仓库不含真实凭据，也不包含 `.venv`、日志、缓存或本机配置。`config.json`、`preferences.json` 和 `logs/` 都是本机运行文件，已在 `.gitignore` 中；首次在设置里填写并保存后会自动生成。
 
 ## 安全说明
 
