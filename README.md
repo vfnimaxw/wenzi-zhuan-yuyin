@@ -1,0 +1,92 @@
+# 文字转语音
+
+一个只在 Windows 本机运行的桌面文字转语音工具：输入文字，调用可配置的语音合成 HTTP API，把音频送到你选择的输出通道。默认跟随 Windows 系统默认输出，也可以在界面中改用指定的 `waveOut` 通道。
+
+> **AI 生成声明：本项目的全部源代码、测试、文档和界面截图均由 AI 编写 / 生成。** 需求提出、参数选择及人工功能测试由使用者完成。使用前请自行审阅代码并遵守相关服务的条款。
+
+![主界面](docs/screenshot.png)
+
+> 截图中的 `S_demo_voice` 等为占位演示值，不是真实凭据。
+
+## 功能
+
+- **文字转语音**：`Enter` 合成并播放，`Shift + Enter` 换行，`Esc` 或按钮停止；播放时仍可先输入下一段。
+- **可改的输入**：在右上角「输入 / 输出设置」中填写 / 修改自己的 APP ID、Access Token、音色 ID。首次为空；保存后会记住，下次打开自动带出（Access Token 保持遮罩，可点「显示」查看）。
+- **可改的输出**：选择「跟随系统（默认）」或具体的 Windows 音频输出通道。跟随系统时始终使用系统当前默认设备；选择具体设备时按名称匹配，找不到会提示，不会悄悄回落。
+- **三根等长滑块**：语速 `0.500×`～`2.000×`（每档 `0.005×`）、音调 `-1.50`～`+1.50` 半音（每档 `0.05`）、音量 `0%`～`100%`（每档 `1%`）。默认 `1.000×` / `0.00` / `100%`。
+  - 音量是播放前的软件增益，`0%` 静音、`100%` 原始电平；不会改系统或声卡音量。
+  - 三个滑块的值在停止操作约 0.2 秒后自动保存，重开恢复；点「重置参数」恢复默认。
+- **凭证保护**：Access Token 用 Windows DPAPI 加密后保存，磁盘没有明文；日志不记录朗读文本或凭据。
+- **本地运行**：不带遥测、不监听端口，只访问配置的语音合成接口。
+- **可换的 API**：界面可改 APP ID / Access Token / 音色 ID；`config.json` 里还可改 `api_url`、`resource_id`、`api_key` 等（也支持环境变量）。默认值只是一个可用的预设端点，不是写死的唯一服务；使用相同 HTTP/NDJSON 协议的服务可直接换地址和凭据。
+
+## 环境
+
+- Windows 10 / 11
+- Python 3.10+（实际使用 3.12）
+- Python 第三方依赖：无（使用标准库 Tkinter、ctypes 等）
+- 可选：[FFmpeg](https://ffmpeg.org/)（带 `rubberband` 滤镜）。当语速不是整数百分比或音调不是整半音时，用它做本地精调；基础档位不需要 FFmpeg。
+
+## 快速开始
+
+在项目目录打开 PowerShell：
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+.\启动文字转语音.bat
+```
+
+也可以直接运行 `py tts_player.py`。`启动文字转语音（调试）.bat` 会保留控制台窗口，方便查看报错。
+
+首次启动没有真实凭据：
+
+1. 点右上角「输入 / 输出设置」。
+2. 填写自己的 APP ID、Access Token、音色 ID，选择输出通道（默认跟随系统）。
+3. 点「保存设置」或按 `Enter`。保存后下一次合成立即生效。
+
+仓库不含真实凭据，也不包含 `.venv`、日志或缓存。`config.json`、`preferences.json` 和 `logs/` 都是本机运行文件，已在 `.gitignore` 中；首次在设置里填写并保存后会自动生成。备份目录中另放了一份全空配置模板和默认偏好，方便检查。
+
+## 安全说明
+
+- APP ID、Access Token、音色 ID 由使用者自行申请和提供；不要把它们提交到公开仓库。
+- Access Token 通过当前 Windows 用户的 DPAPI 加密；换 Windows 账号或换电脑后需要重新输入。
+- 朗读文本不会写入日志，只记录字数、时长、请求 ID、语速 / 音调 / 音量等运行信息。
+- 这是第三方 API 客户端，与任何接口提供方都没有隶属、合作或背书关系。接口费用、额度与使用条款由你选用的服务提供方决定。
+
+## 测试
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
+
+当前共 50 项测试，涵盖 API 请求与 NDJSON 解析、DPAPI 配置、音频设备解析、输出音量、变调 / 变速、偏好保存和取消逻辑。界面层另有手动 / 程序内验证：设置对话框、滑块等长、焦点回输入框、输出通道切换、设置保存后重新打开等。
+
+## 文件结构
+
+| 文件 | 作用 |
+|---|---|
+| `tts_player.py` | Tkinter 界面、输入 / 输出设置、播放线程、状态与进度 |
+| `tts_client.py` | TTS HTTP v3 请求、NDJSON 解析、取消控制 |
+| `audio_output.py` | Windows `waveOut` 设备解析、WAVE_MAPPER、软件音量和 PCM 播放 |
+| `audio_dsp.py` | 亚整百分语速 / 亚半音音调的拆分、FFmpeg Rubber Band 精调 |
+| `app_config.py` | 配置 / 偏好读写与环境变量覆盖 |
+| `secure_store.py` | Windows DPAPI 的 ctypes 封装 |
+| `configure.py` | 命令行配置向导（界面设置的备用入口） |
+| `tests/` | 50 项单元测试 |
+| `docs/` | 界面 / 设置对话框截图 |
+| `启动文字转语音.bat` | 双击启动（`pythonw`，无控制台） |
+| `config.example.json` | 配置结构示例（不含真实凭据） |
+
+## 默认接口的参考文档
+
+- [单向流式语音合成（HTTP）](https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh)
+- [鉴权方法（旧版 APP ID / Access Token）](https://docs.volcengine.com/docs/doubao-voice/authentication-method-1?lang=zh)
+
+## 已知限制
+
+- 仅支持 Windows；界面为中文。
+- 需要网络和有效的语音合成服务凭据；没有内置免费额度或代理服务。
+- 目前适配的是每个 `data` 分片为 base64 PCM、以 `code` 结束标记收尾的 HTTP/NDJSON 单向流式协议；换成请求 / 返回格式不同的 API 时，需要自行适配 `tts_client.py`。
+- 亚整百分语速 / 亚半音音调的本地精调需要带 Rubber Band 的 FFmpeg；可在设置中的速度 / 音调档位感受到差异。
+- 未提供自动更新、安装包或代码签名。

@@ -1,0 +1,9 @@
+{
+  "app_id": "你的 APP ID",
+  "voice_id": "你的音色 ID",
+  "resource_id": "seed-icl-2.0",
+  "api_url": "https://openspeech.bytedance.com/api/v3/tts/unidirectional",
+  "sample_rate": 24000,
+  "device_name": "",
+  "access_token_dpapi": "<由 configure.py 生成的 Windows DPAPI 密文>"
+}
