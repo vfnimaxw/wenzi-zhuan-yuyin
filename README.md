@@ -29,15 +29,20 @@
 
 ## 快速开始
 
-在项目目录打开 PowerShell：
+在项目目录打开 PowerShell。仓库不附带 `.venv`，第一次先用自己的 Python 3.10+ 创建一个（只需创建一次）：
+
+- 有 `py` 启动器：`py -3.12 -m venv .venv`
+- 有 `python` 命令：`python -m venv .venv`
+- 两个命令都没有：`& "C:\Path\to\python.exe" -m venv .venv`（换成你的 Python 3.10+ 完整路径）
+
+创建之后，在 PowerShell 里运行：
 
 ```powershell
-py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -q
 .\启动文字转语音.bat
 ```
 
-也可以直接运行 `py tts_player.py`。`启动文字转语音（调试）.bat` 会保留控制台窗口，方便查看报错。
+也可以直接运行 `.\.venv\Scripts\python.exe tts_player.py`。`启动文字转语音（调试）.bat` 会保留控制台窗口，方便查看报错。
 
 首次启动没有真实凭据：
 
