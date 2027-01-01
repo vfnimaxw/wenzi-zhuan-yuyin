@@ -1507,10 +1507,8 @@ class TTSPlayerApp:
         dialog.geometry(f"{width}x{height}+{x}+{y}")
         dialog.deiconify()
         dialog.lift()
-        try:
-            dialog.grab_set()
-        except tk.TclError:
-            pass
+        # Keep this settings window modeless so the owner window stays usable
+        # and can be closed directly while the settings are open.
         self._settings_appid_entry.focus_set()
         self._settings_appid_entry.selection_range(0, "end")
 
@@ -1843,6 +1841,9 @@ class TTSPlayerApp:
             self._set_status(
                 "config_error", self.config_error or "配置不完整，请检查 config.json。", dot_color=ERROR
             )
+            # No credentials: turn the attempt to synthesize into the place
+            # where the user can enter them instead of a dead-end error.
+            self._open_settings()
             return
 
         # Check the endpoint freshly before making a billable API request.
