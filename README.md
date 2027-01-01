@@ -29,20 +29,24 @@
 
 ## 快速开始
 
-在项目目录打开 PowerShell。仓库不附带 `.venv`，第一次先用自己的 Python 3.10+ 创建一个（只需创建一次）。先确认命令能正常输出版本号：
+仓库不附带 `.venv`。下载后在项目目录直接双击 `启动文字转语音.bat`：如果还没有 `.venv`，启动器会自动寻找本机可用的 Python 3.10+（需带 tkinter），创建一次 `.venv`，然后启动程序。首次创建环境可能需要几秒，不需要提前执行 `py` 或 `pip install`。
 
-- 首选（`py -3.12 --version` 能输出 3.12）：`py -3.12 -m venv .venv`
-- 或（`python --version` 能输出 3.10+）：`python -m venv .venv`
-- 如果上面的命令不可用（WindowsApps 里的 `python` 可能只是转到应用商店的占位程序）：`& "C:\Path\to\python.exe" -m venv .venv`（换成你实际 Python 3.10+ 的完整路径）
+- 电脑需要先安装 Python 3.10+（推荐 3.12）。若未安装，到 [python.org](https://www.python.org/downloads/windows/) 下载安装，安装时勾选「Add python.exe to PATH」。
+- 启动器会依次尝试 `py -3.12`、`py -3`、PATH 中的 `python`，以及常见安装目录，并实际检查版本和 tkinter。WindowsApps 里的 `python` 若只是应用商店的占位程序，会被自动跳过。
+- 如果自动查找失败，可在 PowerShell 中用你实际 Python 3.10+ 的完整路径手动创建（只需创建一次）：
 
-创建之后，在 PowerShell 里运行：
+```powershell
+& "C:\Path\to\python.exe" -m venv .venv
+```
+
+- 普通启动：`.\启动文字转语音.bat`。需要查看控制台报错时用 `启动文字转语音（调试）.bat`，它同样会自动准备 `.venv`。
+- 创建好 `.venv` 后，可手动运行测试：
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -q
-.\启动文字转语音.bat
 ```
 
-也可以直接运行 `.\.venv\Scripts\python.exe tts_player.py`。`启动文字转语音（调试）.bat` 会保留控制台窗口，方便查看报错。
+也可以直接运行 `.\.venv\Scripts\python.exe tts_player.py`。
 
 首次启动没有真实凭据：
 
@@ -78,6 +82,7 @@
 | `app_config.py` | 配置 / 偏好读写与环境变量覆盖 |
 | `secure_store.py` | Windows DPAPI 的 ctypes 封装 |
 | `configure.py` | 命令行配置向导（界面设置的备用入口） |
+| `setup_env.ps1` | 首次启动时查找 Python 3.10+ 并创建 `.venv` |
 | `tests/` | 50 项单元测试 |
 | `docs/` | 界面 / 设置对话框截图 |
 | `启动文字转语音.bat` | 双击启动（`pythonw`，无控制台） |
