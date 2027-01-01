@@ -29,7 +29,9 @@
 
 ## 快速开始
 
-仓库不附带 `.venv`。下载后在项目目录直接双击 `启动文字转语音.bat`：如果还没有 `.venv`，启动器会自动寻找本机可用的 Python 3.10+（需带 tkinter），创建一次 `.venv`，然后启动程序。首次创建环境可能需要几秒，不需要提前执行 `py` 或 `pip install`。
+仓库不附带 `.venv`。下载后在项目目录直接双击 **`文字转语音.exe`**（推荐，有应用图标）或 `启动文字转语音.bat`：如果还没有 `.venv`，启动器会自动寻找本机可用的 Python 3.10+（需带 tkinter），创建一次 `.venv`，然后启动程序。首次创建环境可能需要几秒，不需要提前执行 `py` 或 `pip install`。
+
+`文字转语音.exe` 是一个很小的 Windows 入口程序（约 44 KB，用系统自带的 .NET Framework 编译器生成，源码在 `launcher.cs`），负责调用同目录的 `启动文字转语音.bat`。它不是独立单文件安装包：请保留整个项目目录，不要单独把 exe 拿走。
 
 - 电脑需要先安装 Python 3.10+（推荐 3.12）。若未安装，到 [python.org](https://www.python.org/downloads/windows/) 下载安装，安装时勾选「Add python.exe to PATH」。
 - 启动器会依次尝试 `py -3.12`、`py -3`、PATH 中的 `python`，以及常见安装目录，并实际检查版本和 tkinter。WindowsApps 里的 `python` 若只是应用商店的占位程序，会被自动跳过。
@@ -39,7 +41,7 @@
 & "C:\Path\to\python.exe" -m venv .venv
 ```
 
-- 普通启动：`.\启动文字转语音.bat`。需要查看控制台报错时用 `启动文字转语音（调试）.bat`，它同样会自动准备 `.venv`。
+- 普通启动：双击 `文字转语音.exe`，或运行 `.\启动文字转语音.bat`。需要查看控制台报错时用 `启动文字转语音（调试）.bat`，它同样会自动准备 `.venv`。
 - 创建好 `.venv` 后，可手动运行测试：
 
 ```powershell
@@ -83,6 +85,8 @@
 | `secure_store.py` | Windows DPAPI 的 ctypes 封装 |
 | `configure.py` | 命令行配置向导（界面设置的备用入口） |
 | `setup_env.ps1` | 首次启动时查找 Python 3.10+ 并创建 `.venv` |
+| `文字转语音.exe` | 小程序入口（调用同目录的 `启动文字转语音.bat`） |
+| `launcher.cs` | exe 启动器的源码 |
 | `tests/` | 50 项单元测试 |
 | `docs/` | 界面 / 设置对话框截图 |
 | `启动文字转语音.bat` | 双击启动（`pythonw`，无控制台） |
@@ -99,4 +103,5 @@
 - 需要网络和有效的语音合成服务凭据；没有内置免费额度或代理服务。
 - 目前适配的是每个 `data` 分片为 base64 PCM、以 `code` 结束标记收尾的 HTTP/NDJSON 单向流式协议；换成请求 / 返回格式不同的 API 时，需要自行适配 `tts_client.py`。
 - 亚整百分语速 / 亚半音音调的本地精调需要带 Rubber Band 的 FFmpeg；可在设置中的速度 / 音调档位感受到差异。
-- 未提供自动更新、安装包或代码签名。
+- `文字转语音.exe` 是启动入口，不是独立单文件包；未提供安装器或代码签名，首次运行可能遇到 Windows SmartScreen 提示。
+- 未提供自动更新。
