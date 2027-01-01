@@ -4,9 +4,18 @@ cd /d "%~dp0"
 chcp 65001 >nul
 
 if not exist ".venv\Scripts\python.exe" (
-    echo Python environment not found. Create it first:
-    echo   py -3.12 -m venv .venv
-    echo If py is unavailable, use your Python 3.10+ full path with -m venv .venv
+    echo First run: preparing the local Python environment...
+    powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0setup_env.ps1"
+    if errorlevel 1 (
+        echo.
+        echo Could not prepare the Python environment. See the message above.
+        pause
+        exit /b 1
+    )
+)
+
+if not exist ".venv\Scripts\python.exe" (
+    echo Python environment is missing. See README.md.
     pause
     exit /b 1
 )
