@@ -1,8 +1,0 @@
-{
-  "app_id": "",
-  "voice_id": "",
-  "resource_id": "seed-icl-2.0",
-  "api_url": "https://openspeech.bytedance.com/api/v3/tts/unidirectional",
-  "sample_rate": 24000,
-  "device_name": ""
-}
