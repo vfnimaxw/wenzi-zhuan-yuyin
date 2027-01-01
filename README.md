@@ -29,11 +29,11 @@
 
 ## 快速开始
 
-在项目目录打开 PowerShell。仓库不附带 `.venv`，第一次先用自己的 Python 3.10+ 创建一个（只需创建一次）：
+在项目目录打开 PowerShell。仓库不附带 `.venv`，第一次先用自己的 Python 3.10+ 创建一个（只需创建一次）。先确认命令能正常输出版本号：
 
-- 有 `py` 启动器：`py -3.12 -m venv .venv`
-- 有 `python` 命令：`python -m venv .venv`
-- 两个命令都没有：`& "C:\Path\to\python.exe" -m venv .venv`（换成你的 Python 3.10+ 完整路径）
+- 首选（`py -3.12 --version` 能输出 3.12）：`py -3.12 -m venv .venv`
+- 或（`python --version` 能输出 3.10+）：`python -m venv .venv`
+- 如果上面的命令不可用（WindowsApps 里的 `python` 可能只是转到应用商店的占位程序）：`& "C:\Path\to\python.exe" -m venv .venv`（换成你实际 Python 3.10+ 的完整路径）
 
 创建之后，在 PowerShell 里运行：
 
